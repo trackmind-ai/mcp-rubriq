@@ -56,7 +56,7 @@ connect to it:
   command from its own knowledge and tells you it is unverified before running it.
 - For an HTTP or SSE URL, it connects to that URL and sends the request headers you
   supply (for example `Authorization`).
-- It can pass environment variables you give it (for example `GITHUB_TOKEN`) to the server
+- It can pass environment variables you give it (for example `--env API_KEY=YOUR_API_KEY`) to the server
   it launches. It asks you for values and never invents them. You can export the value in
   your shell and reference it by name so the secret never appears in the conversation.
 

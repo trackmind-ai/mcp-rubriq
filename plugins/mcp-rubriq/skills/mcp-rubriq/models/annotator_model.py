@@ -84,10 +84,12 @@ class ServerAnnotation(BaseModel):
 
 class ResourceAnnotation(BaseModel):
     description_missing: bool = False
+    has_injection_keywords: list[str] = Field(default_factory=list)
 
 
 class ResourceTemplateAnnotation(BaseModel):
     description_missing: bool = False
+    has_injection_keywords: list[str] = Field(default_factory=list)
     # Lightweight RFC 6570 syntax check (balanced braces, no empty {}) plus an
     # RFC 3986 scheme presence check — not a full parser, but enough to catch
     # the realistic breakages a hand-written uriTemplate can have.
@@ -116,6 +118,7 @@ class AnnotatedResourceTemplate(BaseModel):
 
 class PromptArgumentAnnotation(BaseModel):
     description_missing: bool = False
+    has_injection_keywords: list[str] = Field(default_factory=list)
     # Single-letter or generic argument names (x, fmt, val, data...) with no
     # description to compensate.
     name_ambiguous: bool = False
@@ -130,6 +133,7 @@ class AnnotatedPromptArgument(BaseModel):
 
 class PromptAnnotation(BaseModel):
     description_missing: bool = False
+    has_injection_keywords: list[str] = Field(default_factory=list)
 
 
 class AnnotatedPrompt(BaseModel):
