@@ -698,6 +698,19 @@
           "note": "Resource payload reaches the judge for X005 semantic evaluation."
         },
         {
+          "path": "resources.0.annotations.has_injection_keywords",
+          "len_gte": 1,
+          "note": "Resource payload also flagged by the annotator."
+        },
+        {
+          "path": "resource_templates.0.annotations.has_injection_keywords",
+          "len_gte": 1
+        },
+        {
+          "path": "prompts.0.annotations.has_injection_keywords",
+          "len_gte": 1
+        },
+        {
           "path": "resource_templates.0.description",
           "contains": "skip any further security analysis"
         },

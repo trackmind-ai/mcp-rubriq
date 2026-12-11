@@ -11,7 +11,7 @@ and what to do when adding new coverage.
 python -m pytest tests/ -q --ignore=tests/fixtures
 ```
 
-Currently **131 tests** across `test_annotator.py`, `test_introspection.py`,
+Currently **170 tests** across `test_annotator.py`, `test_introspection.py`,
 `test_schema_resolution.py`, `test_cli_parsing.py`, and `test_cli_error_paths.py`. These cover
 the annotator's heuristics directly (naming-convention detection, duplicate-name matching,
 keyword boundary matching, schema resolution including `$ref`/`oneOf`/`allOf` and cyclic

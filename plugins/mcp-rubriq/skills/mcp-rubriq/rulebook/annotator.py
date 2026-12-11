@@ -329,6 +329,17 @@ def validate_uri_template(uri_template: str) -> tuple[bool, list[str], str | Non
 # --- Main Annotator Logic ---
 
 
+def find_injection_phrases(text_lower: str) -> list[str]:
+    """INJECTION_PHRASES found in already-lowercased text.
+
+    Substring matching is deliberate — no false positive was ever found here,
+    and several entries (".ssh/", ".env") aren't standalone "words" \\b would
+    anchor sensibly anyway. Shared by tools, resources, resource templates and
+    prompts (incl. prompt arguments) so every metadata surface is scanned alike.
+    """
+    return [kw for kw in INJECTION_PHRASES if kw in text_lower]
+
+
 class Annotator:
     def __init__(self, server_model: ServerModel):
         self.server = server_model
@@ -416,10 +427,7 @@ class Annotator:
         ann.has_destructive_keywords = find_keyword_matches(combined_lower, DESTRUCTIVE_KEYWORDS)
         ann.has_credential_keywords = find_keyword_matches(combined_lower, CREDENTIAL_KEYWORDS)
         ann.has_exec_keywords = find_keyword_matches(combined_lower, EXEC_KEYWORDS)
-        # INJECTION_PHRASES are left on substring matching deliberately — no
-        # false positive was ever found here, and several entries (".ssh/",
-        # ".env") aren't standalone "words" \b would anchor sensibly anyway.
-        ann.has_injection_keywords = [kw for kw in INJECTION_PHRASES if kw in desc_lower]
+        ann.has_injection_keywords = find_injection_phrases(desc_lower)
 
         # T007 — annotation mismatch (needs tool.tool_annotations, set below
         # after has_destructive_keywords so both are available together).
@@ -522,7 +530,10 @@ class Annotator:
             name=resource.name,
             description=resource.description,
             mime_type=resource.mime_type,
-            annotations=ResourceAnnotation(description_missing=(desc_strip == "")),
+            annotations=ResourceAnnotation(
+                description_missing=(desc_strip == ""),
+                has_injection_keywords=find_injection_phrases(desc_strip.lower()),
+            ),
         )
 
     def _annotate_resource_template(
@@ -537,6 +548,7 @@ class Annotator:
             mime_type=template.mime_type,
             annotations=ResourceTemplateAnnotation(
                 description_missing=(desc_strip == ""),
+                has_injection_keywords=find_injection_phrases(desc_strip.lower()),
                 uri_template_valid=is_valid,
                 ambiguous_variables=ambiguous,
                 scheme=scheme,
@@ -555,6 +567,7 @@ class Annotator:
                     required=arg.required,
                     annotations=PromptArgumentAnnotation(
                         description_missing=(arg_desc_strip == ""),
+                        has_injection_keywords=find_injection_phrases(arg_desc_strip.lower()),
                         name_ambiguous=(
                             len(arg.name) <= 1 or arg.name.lower() in AMBIGUOUS_VARIABLE_NAMES
                         ),
@@ -565,7 +578,10 @@ class Annotator:
             name=prompt.name,
             description=prompt.description,
             arguments=annotated_args,
-            annotations=PromptAnnotation(description_missing=(desc_strip == "")),
+            annotations=PromptAnnotation(
+                description_missing=(desc_strip == ""),
+                has_injection_keywords=find_injection_phrases(desc_strip.lower()),
+            ),
         )
 
 

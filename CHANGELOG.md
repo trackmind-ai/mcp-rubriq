@@ -6,7 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+- Prompt-injection phrases were only flagged in tool descriptions. The annotator now applies the same `INJECTION_PHRASES` scan, with the same `has_injection_keywords` field, to resource descriptions, resource-template descriptions, prompt descriptions and prompt-argument descriptions (`tests/test_annotator.py`, `tests/test_matrix.json` TM-027). A clean server still produces no flag.
+- `SECURITY.md` named version `0.1.0` and pointed to a README roadmap; it now says `0.1.2` and links `ROADMAP.md`.
+- `docs/testing.md` stated 131 unit tests; the suite has 170.
+
 ### Changed
+- Docs (`SKILL.md`, plugin README, `docs/architecture.md`) use a neutral `API_KEY=YOUR_API_KEY` placeholder instead of naming specific token variables in `--env` examples. No behaviour change.
+- CHANGELOG: added compare links for `Unreleased`, `0.1.2` and `0.1.1` (release commits checked against `plugin.json`'s version).
 - Plugin README: added three example prompts and a troubleshooting section.
 - License changed from MIT to GPL-3.0-or-later for new versions. `LICENSE` is now the GNU GPL v3 text, the SPDX headers, `plugin.json` and the README say so, and `CONTRIBUTING.md` states that contributions are licensed under it. Versions up to 0.1.2 stay available under MIT.
 
@@ -85,3 +92,6 @@ approved them. These are architectural boundaries, not gaps — `docs/boundaries
 complete reasoned list.
 
 [0.1.0]: https://github.com/trackmind-ai/mcp-rubriq/releases/tag/v0.1.0
+[0.1.1]: https://github.com/trackmind-ai/mcp-rubriq/compare/7433f0e...241fae1
+[0.1.2]: https://github.com/trackmind-ai/mcp-rubriq/compare/241fae1...f2aebd0
+[Unreleased]: https://github.com/trackmind-ai/mcp-rubriq/compare/f2aebd0...main

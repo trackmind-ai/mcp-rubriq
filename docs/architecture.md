@@ -140,7 +140,7 @@ trade-off, not an oversight: see `SECURITY.md` and `docs/boundaries.md` §D.
 
 MCP-Rubriq grades any MCP server reachable via `stdio` (a command it launches itself), `sse`, or
 streamable `http`. For a target's own downstream secrets (an API key the *server* needs, like
-`GITHUB_TOKEN`), `--env` passes environment variables to a stdio-launched server. For a static
+the `API_KEY` a server documents), `--env` passes environment variables to a stdio-launched server. For a static
 auth gate on the MCP connection itself (an `Authorization: Bearer …` header a hosted server
 requires), `--header` works on both HTTP and SSE. Neither ever needs the literal secret typed
 into the conversation if it's already exported in your own shell — see `SKILL.md` for the
