@@ -1,4 +1,0 @@
-exit code: 1
-stdout: (empty)
-stderr:
-{"error": "McpError: Connection closed | server stderr: fixture: simulated startup failure (e.g. missing dependency)", "detail": "ServerConnectionError"}
